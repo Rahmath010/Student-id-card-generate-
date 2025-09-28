@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Student ID Card Generator",
+  "description": "A web application to create stylish, customizable vertical student ID cards. Users can add university names, logos, personal photos, and details, which are then presented on a modern ID card design with a QR code.",
+  "requestFramePermissions": []
+}
