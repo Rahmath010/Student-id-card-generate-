@@ -7,22 +7,17 @@
     <title>Student ID Card Generator</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
     <style>
       /* Custom styles for better date input appearance in dark mode */
       input[type="date"]::-webkit-calendar-picker-indicator {
         filter: invert(1);
       }
+      /* Hide elements smoothly */
+      .hidden {
+        display: none;
+      }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://aistudiocdn.com/react@^19.1.1",
-    "react/": "https://aistudiocdn.com/react@^19.1.1/"
-  }
-}
-</script>
-</head>
+  </head>
   <body class="bg-gray-900">
     <div id="root">
       <div class="min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 font-sans">
@@ -32,7 +27,6 @@
         </header>
         
         <main class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          <!-- CONTROLS FORM -->
           <div class="bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-lg">
              <div class="border-b-2 border-blue-500 pb-4 mb-6">
                 <h2 class="text-2xl font-semibold mb-4">Customize Your ID</h2>
@@ -59,97 +53,547 @@
               <hr class="border-gray-700"/>
               <div>
                 <label for="universityName" class="block text-sm font-medium text-gray-300 mb-1">University Name</label>
-                <input type="text" name="universityName" id="universityName" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                <input type="text" name="universityName" id="universityName" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition" />
               </div>
               
-              <!-- Image Uploader -->
-              <div id="university-logo-uploader"></div>
-              <div id="profile-picture-uploader"></div>
+              <!-- University Logo Uploader -->
+              <div id="universityLogoUploader"></div>
+              <!-- Profile Picture Uploader -->
+              <div id="profilePictureUploader"></div>
 
               <div>
                 <label for="studentName" class="block text-sm font-medium text-gray-300 mb-1">Student Name</label>
-                <input type="text" name="studentName" id="studentName" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                <input type="text" name="studentName" id="studentName" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition" />
               </div>
               <div>
                 <label for="fatherName" class="block text-sm font-medium text-gray-300 mb-1">Father's Name</label>
-                <input type="text" name="fatherName" id="fatherName" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                <input type="text" name="fatherName" id="fatherName" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition" />
               </div>
               <div>
                 <label for="studentId" class="block text-sm font-medium text-gray-300 mb-1">Student ID</label>
-                <input type="text" name="studentId" id="studentId" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                <input type="text" name="studentId" id="studentId" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition" />
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="dateOfBirth" class="block text-sm font-medium text-gray-300 mb-1">Date of Birth</label>
-                  <input type="date" name="dateOfBirth" id="dateOfBirth" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                  <input type="date" name="dateOfBirth" id="dateOfBirth" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition" />
                 </div>
                 <div>
                   <label for="issueDate" class="block text-sm font-medium text-gray-300 mb-1">Issue Date</label>
-                  <input type="date" name="issueDate" id="issueDate" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                  <input type="date" name="issueDate" id="issueDate" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition" />
                 </div>
               </div>
               <div>
                 <label for="address" class="block text-sm font-medium text-gray-300 mb-1">Address</label>
-                <input type="text" name="address" id="address" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                <input type="text" name="address" id="address" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition" />
               </div>
-
-              <!-- QR Code Section -->
               <div class="pt-2">
                   <div class="flex justify-between items-center">
-                      <h3 class="text-lg font-semibold text-gray-200">QR Code Settings</h3>
+                      <h3 class="text-lg font-semibold text-gray-200">QR Code </h3>
                       <label for="toggle-qrcode" class="inline-flex relative items-center cursor-pointer">
-                          <input type="checkbox" id="toggle-qrcode" class="sr-only peer">
+                          <input type="checkbox" checked id="toggle-qrcode" class="sr-only peer" />
                           <div class="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-orange-500/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600"></div>
                           <span id="toggle-qrcode-label" class="ml-3 text-sm font-medium text-gray-300">On</span>
                       </label>
                   </div>
                   <hr class="border-gray-700 mt-2"/>
               </div>
-              <div id="qrcode-controls-container" class="mt-4 space-y-4">
-                <div class="flex space-x-1 bg-gray-700 p-1 rounded-lg">
-                  <button id="qrcode-mode-generate-btn" class="w-full px-3 py-1 text-sm font-semibold rounded-md transition bg-orange-600 text-white">Generate</button>
-                  <button id="qrcode-mode-upload-btn" class="w-full px-3 py-1 text-sm font-semibold rounded-md transition text-gray-300 hover:bg-gray-600">Upload</button>
-                </div>
-                <div id="qrcode-generate-controls">
-                  <div class="space-y-4">
-                    <div>
-                      <label for="qrCodeUrl" class="block text-sm font-medium text-gray-300 mb-1">Website URL for QR Code</label>
-                      <div class="flex items-center gap-2">
-                        <input type="url" name="qrCodeUrl" id="qrCodeUrl" placeholder="https://example.com" class="flex-grow bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
-                        <button type="button" id="generate-qrcode-btn" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-md transition flex-shrink-0">Generate</button>
-                      </div>
-                    </div>
-                    <div id="qrcode-logo-uploader"></div>
-                  </div>
-                </div>
-                <div id="qrcode-upload-controls" class="hidden pt-2">
-                  <div id="uploaded-qrcode-uploader"></div>
-                </div>
+              <div id="qrCodeSettings" class="mt-4 space-y-4">
+                <div id="uploadedQrCodeUploader"></div>
               </div>
             </div>
-            <button type="button" id="download-btn" class="w-full mt-8 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-md transition-transform transform hover:scale-105 flex items-center justify-center gap-2 disabled:bg-orange-400 disabled:cursor-not-allowed">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
-              <span>Download ID Card</span>
+            <button id="downloadButton" type="button" class="w-full mt-8 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-md transition-transform transform hover:scale-105 flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+                <span>Download ID Card</span>
             </button>
           </div>
 
-          <!-- ID CARD PREVIEW -->
           <div class="flex items-center justify-center">
-            <div id="id-card-ref">
-              <div id="id-card-preview" class="relative p-6 flex overflow-hidden transform transition-all duration-300 hover:scale-105">
-                <div id="id-card-header-bar" class="absolute top-0 left-0 w-full h-2"></div>
-                <div id="id-card-bg-elements"></div>
-                
-                <!-- Card Content -->
-                <div id="id-card-content" class="relative z-10 w-full h-full">
-                  <!-- Content will be injected by JavaScript -->
-                </div>
+            <div id="idCard-container" class="relative p-6 flex overflow-hidden transform transition-all duration-300 hover:scale-105 bg-gray-50 text-gray-900 rounded-2xl shadow-2xl font-sans w-80 h-[500px] flex-col">
+              <div id="idCard-headerBar" class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-sky-500 to-indigo-600"></div>
+              <div id="idCard-background-elements"></div>
+
+              <!-- Vertical Layout -->
+              <div id="idCard-vertical" class="relative z-10 flex-grow flex flex-col">
+                  <header class="flex items-center justify-start gap-3 mb-4">
+                      <div class="w-16 h-16 bg-white/60 backdrop-blur-sm rounded-lg flex items-center justify-center border border-gray-200 shadow-sm flex-shrink-0">
+                          <img id="card-universityLogo" src="" alt="University Logo" class="max-w-full max-h-full object-contain p-1 hidden" />
+                          <svg id="card-universityLogo-placeholder" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m-5.22-5.22h10.44M18 10.042A8.001 8.001 0 006 10.042m12 0a8.001 8.001 0 01-12 0" /></svg>
+                      </div>
+                      <h1 id="card-universityName" class="text-left text-lg font-extrabold flex-1 leading-tight text-gray-800"></h1>
+                  </header>
+                  <section class="flex flex-col items-center text-center">
+                      <div id="card-profileRing" class="w-32 h-32 rounded-full p-1.5 shadow-lg bg-gradient-to-tr from-sky-400 to-indigo-500">
+                          <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                              <img id="card-profilePicture" src="" alt="Student" class="w-full h-full object-cover hidden" />
+                              <svg id="card-profilePicture-placeholder" xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                          </div>
+                      </div>
+                      <h2 id="card-studentName" class="mt-3 text-2xl font-bold tracking-wide"></h2>
+                      <p id="card-studentId" class="mt-1 font-medium tracking-wider text-indigo-600"></p>
+                      <div id="card-details-and-qr-v" class="mt-4 text-xs text-left w-full grid grid-cols-2 gap-4 items-start">
+                          <div class="space-y-2">
+                              <div><p class="font-bold text-gray-500 tracking-wider">FATHER'S NAME</p><p id="card-fatherName-v" class="font-medium text-gray-800"></p></div>
+                              <div><p class="font-bold text-gray-500 tracking-wider">DATE OF BIRTH</p><p id="card-dateOfBirth-v" class="font-medium text-gray-800"></p></div>
+                              <div><p class="font-bold text-gray-500 tracking-wider">ISSUE DATE</p><p id="card-issueDate-v" class="font-medium text-gray-800"></p></div>
+                          </div>
+                          <div id="card-qrCodeContainer-v" class="flex items-center justify-center">
+                              <div id="card-qrCodeRing-v" class="w-32 h-32 rounded-xl p-1 shadow-xl bg-gradient-to-br from-blue-400 to-orange-500">
+                                <div class="w-full h-full bg-white rounded-lg p-1.5 flex items-center justify-center shadow-inner">
+                                  <img id="uploadedQrCode-v" class="w-full h-full object-contain" />
+                                </div>
+                              </div>
+                          </div>
+                      </div>
+                  </section>
+                  <footer id="card-footer-v" class="mt-auto pt-4 border-t-2 border-dashed border-gray-300">
+                      <div class="w-full text-center text-xs">
+                          <div><p class="font-bold text-gray-500 tracking-wider">ADDRESS</p><p id="card-address-v" class="font-medium break-words text-gray-800"></p></div>
+                      </div>
+                  </footer>
               </div>
+              
+              <!-- Horizontal Layout -->
+              <div id="idCard-horizontal" class="relative z-10 flex-grow grid-cols-5 gap-4 hidden">
+                  <div id="card-left-col-h" class="col-span-2 flex flex-col items-center justify-center text-center border-r-2 pr-4 border-dashed border-gray-300">
+                      <div id="card-profileRing-h" class="w-28 h-28 rounded-full p-1.5 shadow-lg bg-gradient-to-tr from-sky-400 to-indigo-500">
+                          <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                              <img id="card-profilePicture-h" src="" alt="Student" class="w-full h-full object-cover hidden" />
+                              <svg id="card-profilePicture-placeholder-h" xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                          </div>
+                      </div>
+                      <h2 id="card-studentName-h" class="mt-3 text-2xl font-bold tracking-wide leading-tight"></h2>
+                      <p id="card-studentId-h" class="mt-1 font-medium tracking-wider text-indigo-600"></p>
+                  </div>
+                  <div class="col-span-3 flex flex-col">
+                      <header class="flex items-center justify-start gap-3 mb-3">
+                          <div class="w-12 h-12 bg-white/60 backdrop-blur-sm rounded-lg flex items-center justify-center border border-gray-200 shadow-sm flex-shrink-0">
+                              <img id="card-universityLogo-h" src="" alt="University Logo" class="max-w-full max-h-full object-contain p-1 hidden" />
+                              <svg id="card-universityLogo-placeholder-h" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m-5.22-5.22h10.44M18 10.042A8.001 8.001 0 006 10.042m12 0a8.001 8.001 0 01-12 0" /></svg>
+                          </div>
+                          <h1 id="card-universityName-h" class="text-left text-lg font-extrabold flex-1 leading-tight text-gray-800"></h1>
+                      </header>
+                      <section id="card-details-and-qr-h" class="flex-grow text-xs text-left w-full grid grid-cols-2 gap-x-4">
+                          <div class="space-y-1.5">
+                              <div><p class="font-bold text-gray-500 tracking-wider">FATHER'S NAME</p><p id="card-fatherName-h" class="font-medium text-gray-800"></p></div>
+                              <div><p class="font-bold text-gray-500 tracking-wider">DATE OF BIRTH</p><p id="card-dateOfBirth-h" class="font-medium text-gray-800"></p></div>
+                              <div><p class="font-bold text-gray-500 tracking-wider">ISSUE DATE</p><p id="card-issueDate-h" class="font-medium text-gray-800"></p></div>
+                              <div class="pt-1"><p class="font-bold text-gray-500 tracking-wider">ADDRESS</p><p id="card-address-h" class="font-medium break-words text-gray-800"></p></div>
+                          </div>
+                          <div id="card-qrCodeContainer-h" class="flex items-center justify-center">
+                              <div id="card-qrCodeRing-h" class="w-32 h-32 rounded-xl p-1 shadow-xl bg-gradient-to-br from-blue-400 to-orange-500">
+                                <div class="w-full h-full bg-white rounded-lg p-1.5 flex items-center justify-center shadow-inner">
+                                  <img id="uploadedQrCode-h" class="w-full h-full object-contain" />
+                                </div>
+                              </div>
+                          </div>
+                      </section>
+                  </div>
+              </div>
+
             </div>
           </div>
         </main>
       </div>
     </div>
-    <script type="module" src="/index.tsx"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // --- STATE MANAGEMENT ---
+        let state = {
+          universityName: 'Metropolis University',
+          universityLogo: null,
+          profilePicture: null,
+          studentName: 'Alex Doe',
+          studentId: 'MU20241024',
+          dateOfBirth: '2002-08-15',
+          issueDate: new Date().toISOString().split('T')[0],
+          fatherName: 'John Doe',
+          address: '123 University Ave, Metropolis, 10101',
+          uploadedQrCode: null,
+          showQrCode: true,
+          orientation: 'vertical',
+          cardStyle: 'modern',
+        };
+
+        const cardStyles = {
+            modern: {
+                container: "bg-gray-50 text-gray-900 rounded-2xl shadow-2xl font-sans",
+                headerBar: "bg-gradient-to-r from-sky-500 to-indigo-600",
+                profileRing: "bg-gradient-to-tr from-sky-400 to-indigo-500",
+                qrCodeRing: "bg-gradient-to-br from-blue-400 to-orange-500",
+                idText: "text-indigo-600",
+                sectionBorder: "border-dashed border-gray-300",
+                label: "text-gray-500 tracking-wider",
+                value: "text-gray-800",
+                universityName: "text-gray-800",
+            },
+            classic: {
+                container: "bg-[#FDFBF5] text-[#3A3A3A] rounded-lg shadow-lg border-2 border-[#B8860B] font-serif",
+                headerBar: "bg-[#000080]",
+                profileRing: "border-4 border-[#B8860B]",
+                qrCodeRing: "border-2 border-[#B8860B]",
+                idText: "text-[#000080]",
+                sectionBorder: "border-solid border-[#B8860B]",
+                label: "text-[#6B4F4F] tracking-normal",
+                value: "text-[#3A3A3A]",
+                universityName: "text-[#000080]",
+            },
+            minimalist: {
+                container: "bg-white text-gray-800 rounded-lg shadow-md border border-gray-200 font-sans",
+                headerBar: "bg-gray-800",
+                profileRing: "border-2 border-gray-300",
+                qrCodeRing: "border border-gray-300",
+                idText: "text-gray-600",
+                sectionBorder: "border-dashed border-gray-200",
+                label: "text-gray-500 tracking-wider",
+                value: "text-gray-800",
+                universityName: "text-gray-800",
+            }
+        };
+
+        // --- DOM ELEMENT REFERENCES ---
+        const dom = {
+            // Inputs
+            universityName: document.getElementById('universityName'),
+            studentName: document.getElementById('studentName'),
+            fatherName: document.getElementById('fatherName'),
+            studentId: document.getElementById('studentId'),
+            dateOfBirth: document.getElementById('dateOfBirth'),
+            issueDate: document.getElementById('issueDate'),
+            address: document.getElementById('address'),
+            // Card Preview Elements
+            card: {
+                container: document.getElementById('idCard-container'),
+                headerBar: document.getElementById('idCard-headerBar'),
+                backgroundElements: document.getElementById('idCard-background-elements'),
+                vertical: document.getElementById('idCard-vertical'),
+                horizontal: document.getElementById('idCard-horizontal'),
+            },
+            v: { // Vertical layout elements
+                universityLogo: document.getElementById('card-universityLogo'),
+                universityLogoPlaceholder: document.getElementById('card-universityLogo-placeholder'),
+                universityName: document.getElementById('card-universityName'),
+                profilePicture: document.getElementById('card-profilePicture'),
+                profilePicturePlaceholder: document.getElementById('card-profilePicture-placeholder'),
+                studentName: document.getElementById('card-studentName'),
+                studentId: document.getElementById('card-studentId'),
+                fatherName: document.getElementById('card-fatherName-v'),
+                dateOfBirth: document.getElementById('card-dateOfBirth-v'),
+                issueDate: document.getElementById('card-issueDate-v'),
+                address: document.getElementById('card-address-v'),
+                qrCodeContainer: document.getElementById('card-qrCodeContainer-v'),
+                uploadedQrCode: document.getElementById('uploadedQrCode-v'),
+                profileRing: document.getElementById('card-profileRing'),
+                qrRing: document.getElementById('card-qrCodeRing-v'),
+                detailsAndQr: document.getElementById('card-details-and-qr-v'),
+                footer: document.getElementById('card-footer-v'),
+            },
+            h: { // Horizontal layout elements
+                universityLogo: document.getElementById('card-universityLogo-h'),
+                universityLogoPlaceholder: document.getElementById('card-universityLogo-placeholder-h'),
+                universityName: document.getElementById('card-universityName-h'),
+                profilePicture: document.getElementById('card-profilePicture-h'),
+                profilePicturePlaceholder: document.getElementById('card-profilePicture-placeholder-h'),
+                studentName: document.getElementById('card-studentName-h'),
+                studentId: document.getElementById('card-studentId-h'),
+                fatherName: document.getElementById('card-fatherName-h'),
+                dateOfBirth: document.getElementById('card-dateOfBirth-h'),
+                issueDate: document.getElementById('card-issueDate-h'),
+                address: document.getElementById('card-address-h'),
+                qrCodeContainer: document.getElementById('card-qrCodeContainer-h'),
+                uploadedQrCode: document.getElementById('uploadedQrCode-h'),
+                profileRing: document.getElementById('card-profileRing-h'),
+                qrRing: document.getElementById('card-qrCodeRing-h'),
+                detailsAndQr: document.getElementById('card-details-and-qr-h'),
+                leftCol: document.getElementById('card-left-col-h'),
+            },
+            // Controls
+            orientation: {
+                vertical: document.getElementById('orientation-vertical-btn'),
+                horizontal: document.getElementById('orientation-horizontal-btn'),
+            },
+            style: {
+                modern: document.getElementById('style-modern-btn'),
+                classic: document.getElementById('style-classic-btn'),
+                minimalist: document.getElementById('style-minimalist-btn'),
+            },
+            qr: {
+                toggle: document.getElementById('toggle-qrcode'),
+                toggleLabel: document.getElementById('toggle-qrcode-label'),
+                settingsContainer: document.getElementById('qrCodeSettings'),
+            },
+            downloadButton: document.getElementById('downloadButton'),
+        };
+
+        // --- IMAGE UPLOADER FACTORY ---
+        const createImageUploader = (id, label, onUpload, shape = 'square') => {
+            const container = document.getElementById(id);
+            if (!container) return;
+
+            const shapeClasses = shape === 'circle' ? 'rounded-full' : 'rounded-md';
+
+            container.innerHTML = `
+                <label class="block text-sm font-medium text-gray-300 mb-1">${label}</label>
+                <div class="flex items-center space-x-4">
+                    <div id="${id}-preview-box" class="w-16 h-16 flex items-center justify-center text-gray-400 cursor-pointer transition-colors ${shapeClasses} bg-gray-700 border-2 border-dashed border-gray-500 hover:bg-gray-600 hover:border-orange-500">
+                        <img id="${id}-preview-img" src="" alt="Preview" class="w-full h-full object-cover ${shapeClasses} shadow-lg hidden" />
+                        <svg id="${id}-placeholder-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                    </div>
+                    <button id="${id}-button" type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md transition">Upload</button>
+                    <input id="${id}-input" type="file" class="hidden" accept="image/png, image/jpeg, image/gif, image/svg+xml" />
+                </div>
+            `;
+            
+            const fileInput = document.getElementById(`${id}-input`);
+            const previewBox = document.getElementById(`${id}-preview-box`);
+            const previewImg = document.getElementById(`${id}-preview-img`);
+            const placeholderIcon = document.getElementById(`${id}-placeholder-icon`);
+            const uploadButton = document.getElementById(`${id}-button`);
+            
+            const handleClick = () => fileInput.click();
+            previewBox.addEventListener('click', handleClick);
+            uploadButton.addEventListener('click', handleClick);
+
+            fileInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        const result = reader.result;
+                        previewImg.src = result;
+                        previewImg.classList.remove('hidden');
+                        placeholderIcon.classList.add('hidden');
+                        previewBox.className = `w-16 h-16 flex items-center justify-center text-gray-400 cursor-pointer transition-colors ${shapeClasses}`;
+                        onUpload(result);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        };
+        
+        // --- EVENT LISTENERS ---
+        function setupEventListeners() {
+            // Text inputs
+            Object.keys(state).forEach(key => {
+                const inputElement = dom[key];
+                if (inputElement && (inputElement.type === 'text' || inputElement.type === 'date')) {
+                    inputElement.addEventListener('input', (e) => {
+                        state[key] = e.target.value;
+                        updateCardPreview();
+                    });
+                }
+            });
+
+            // Control buttons
+            dom.orientation.vertical.addEventListener('click', () => updateControl('orientation', 'vertical'));
+            dom.orientation.horizontal.addEventListener('click', () => updateControl('orientation', 'horizontal'));
+            dom.style.modern.addEventListener('click', () => updateControl('cardStyle', 'modern'));
+            dom.style.classic.addEventListener('click', () => updateControl('cardStyle', 'classic'));
+            dom.style.minimalist.addEventListener('click', () => updateControl('cardStyle', 'minimalist'));
+
+            // QR Code Toggle
+            dom.qr.toggle.addEventListener('change', (e) => {
+                state.showQrCode = e.target.checked;
+                updateCardPreview();
+            });
+
+            // Download Button
+            dom.downloadButton.addEventListener('click', handleDownload);
+
+            // Create uploaders
+            createImageUploader('universityLogoUploader', 'University Logo', (dataUrl) => {
+                state.universityLogo = dataUrl;
+                updateCardPreview();
+            });
+            createImageUploader('profilePictureUploader', 'Profile Picture', (dataUrl) => {
+                state.profilePicture = dataUrl;
+                updateCardPreview();
+            }, 'circle');
+            createImageUploader('uploadedQrCodeUploader', 'Upload Your QR Code Image', (dataUrl) => {
+                state.uploadedQrCode = dataUrl;
+                updateCardPreview();
+            });
+        }
+
+        // --- UPDATE FUNCTIONS ---
+        function updateControl(type, value) {
+            state[type] = value;
+            
+            const btnGroup = dom[type];
+            if (btnGroup) {
+                Object.keys(btnGroup).forEach(key => {
+                    const button = btnGroup[key];
+                    if (key === value) {
+                        button.classList.add('bg-orange-600', 'text-white');
+                        button.classList.remove('text-gray-300', 'hover:bg-gray-600');
+                    } else {
+                        button.classList.remove('bg-orange-600', 'text-white');
+                        button.classList.add('text-gray-300', 'hover:bg-gray-600');
+                    }
+                });
+            }
+            updateCardPreview();
+        }
+        
+        function updateQrCodeDisplay() {
+            const showQr = state.showQrCode;
+            dom.qr.toggleLabel.textContent = showQr ? 'On' : 'Off';
+            dom.qr.settingsContainer.classList.toggle('hidden', !showQr);
+        }
+        
+        function applyCardStyle() {
+            const style = cardStyles[state.cardStyle];
+            const allElements = document.querySelectorAll('[id^="card-"]');
+            
+            // Reset all style classes first
+            Object.values(cardStyles).forEach(s => {
+                Object.values(s).forEach(classString => {
+                    const classes = classString.split(' ');
+                    allElements.forEach(el => el.classList.remove(...classes));
+                });
+            });
+
+            // Apply new style classes
+            dom.card.container.classList.add(...style.container.split(' '));
+            dom.card.headerBar.classList.add(...style.headerBar.split(' '));
+            [dom.v.profileRing, dom.h.profileRing].forEach(el => el.classList.add(...style.profileRing.split(' ')));
+            [dom.v.qrRing, dom.h.qrRing].forEach(el => el.classList.add(...style.qrCodeRing.split(' ')));
+            [dom.v.studentId, dom.h.studentId].forEach(el => el.classList.add(...style.idText.split(' ')));
+            [dom.v.footer, dom.h.leftCol].forEach(el => el.classList.add(...style.sectionBorder.split(' ')));
+            
+            // Apply text styles to labels/values
+            document.querySelectorAll('[id^="card-"][id$="-v"] p:first-child, [id^="card-"][id$="-h"] p:first-child').forEach(el => {
+                el.className = `font-bold ${style.label}`;
+            });
+            document.querySelectorAll('[id^="card-"][id$="-v"] p:last-child, [id^="card-"][id$="-h"] p:last-child').forEach(el => {
+                el.className = `font-medium break-words ${style.value}`;
+            });
+             [dom.v.universityName, dom.h.universityName].forEach(el => {
+                el.className = `text-left text-lg font-extrabold flex-1 leading-tight ${style.universityName}`;
+            });
+            
+            // Background elements
+            if (state.cardStyle === 'modern') {
+                dom.card.backgroundElements.innerHTML = `
+                    <div class="absolute -top-20 -left-20 w-56 h-56 bg-sky-100 rounded-full opacity-50 blur-xl"></div>
+                    <div class="absolute -bottom-20 -right-10 w-56 h-56 bg-indigo-100 rounded-full opacity-50 blur-xl"></div>
+                `;
+            } else if (state.cardStyle === 'classic') {
+                dom.card.backgroundElements.innerHTML = `<div class="absolute inset-0 opacity-5" style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000080' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E&quot;); mix-blend-mode: multiply;"></div>`;
+            } else {
+                dom.card.backgroundElements.innerHTML = '';
+            }
+        }
+
+        function applyOrientation() {
+            const isVertical = state.orientation === 'vertical';
+            dom.card.container.classList.toggle('w-80', isVertical);
+            dom.card.container.classList.toggle('h-[500px]', isVertical);
+            dom.card.container.classList.toggle('flex-col', isVertical);
+            dom.card.container.classList.toggle('w-[520px]', !isVertical);
+            dom.card.container.classList.toggle('h-80', !isVertical);
+            
+            dom.card.vertical.classList.toggle('hidden', !isVertical);
+            dom.card.horizontal.classList.toggle('hidden', isVertical);
+            dom.card.horizontal.classList.toggle('grid', !isVertical);
+        }
+
+        function updateCardPreview() {
+            // Update UI controls
+            updateQrCodeDisplay();
+            applyOrientation();
+            applyCardStyle();
+
+            // --- Update data on card ---
+            const target = state.orientation === 'vertical' ? dom.v : dom.h;
+            
+            // Text content
+            target.universityName.textContent = state.universityName;
+            target.studentName.textContent = state.studentName;
+            target.studentId.textContent = `ID: ${state.studentId}`;
+            target.fatherName.textContent = state.fatherName;
+            target.dateOfBirth.textContent = state.dateOfBirth;
+            target.issueDate.textContent = state.issueDate;
+            target.address.textContent = state.address;
+
+            // Images
+            [dom.v, dom.h].forEach(o => {
+                o.universityLogo.classList.toggle('hidden', !state.universityLogo);
+                o.universityLogoPlaceholder.classList.toggle('hidden', !!state.universityLogo);
+                if (state.universityLogo) o.universityLogo.src = state.universityLogo;
+
+                o.profilePicture.classList.toggle('hidden', !state.profilePicture);
+                o.profilePicturePlaceholder.classList.toggle('hidden', !!state.profilePicture);
+                if (state.profilePicture) o.profilePicture.src = state.profilePicture;
+            });
+            
+            // QR Code visibility and content
+            [dom.v.qrCodeContainer, dom.h.qrCodeContainer].forEach(el => el.classList.toggle('hidden', !state.showQrCode));
+            
+            if (state.showQrCode) {
+                const qrImage = state.uploadedQrCode;
+                dom.v.uploadedQrCode.src = qrImage || '';
+                dom.h.uploadedQrCode.src = qrImage || '';
+                dom.v.uploadedQrCode.classList.toggle('hidden', !qrImage);
+                dom.h.uploadedQrCode.classList.toggle('hidden', !qrImage);
+            }
+
+            // Layout specifics
+            if(state.orientation === 'vertical') {
+                dom.v.detailsAndQr.classList.toggle('grid-cols-1', !state.showQrCode);
+                dom.v.detailsAndQr.classList.toggle('grid-cols-2', state.showQrCode);
+            } else {
+                dom.h.detailsAndQr.classList.toggle('grid-cols-1', !state.showQrCode);
+                dom.h.detailsAndQr.classList.toggle('grid-cols-2', state.showQrCode);
+            }
+        }
+        
+        function handleDownload() {
+          const btn = dom.downloadButton;
+          const originalContent = btn.innerHTML;
+          
+          btn.disabled = true;
+          btn.innerHTML = `
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>Downloading...</span>
+          `;
+
+          html2canvas(dom.card.container, { 
+            backgroundColor: null, 
+            useCORS: true, 
+            scale: 2 
+          }).then((canvas) => {
+            const link = document.createElement('a');
+            link.download = 'student-id-card.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+          }).finally(() => {
+            btn.disabled = false;
+            btn.innerHTML = originalContent;
+          });
+        }
+
+        // --- INITIALIZATION ---
+        function init() {
+            // Set initial form values from state
+            Object.keys(state).forEach(key => {
+                const inputElement = dom[key];
+                if (inputElement && (inputElement.type === 'text' || inputElement.type === 'date')) {
+                    inputElement.value = state[key];
+                }
+            });
+            
+            setupEventListeners();
+            updateCardPreview();
+        }
+
+        init();
+      });
+    </script>
   </body>
 </html>
